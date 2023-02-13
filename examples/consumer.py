@@ -51,8 +51,20 @@ if __name__ == '__main__':
     topics = argv[2:]
     # Consumer configuration
     # See https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md
-    conf = {'bootstrap.servers': broker, 'group.id': group, 'session.timeout.ms': 6000,
-            'auto.offset.reset': 'earliest', 'enable.auto.offset.store': False}
+    conf = {'bootstrap.servers': broker, 
+            'group.id': group, 
+            'session.timeout.ms': 6000,
+            'auto.offset.reset': 'earliest', 
+            'enable.auto.offset.store': False,
+            'security.protocol': 'SASL_SSL',
+            'sasl.mechanism': 'PLAIN',
+            'sasl.username': 'broker',
+            'sasl.password': 'broker-secret',
+            'ssl.keystore.location': '/Users/prathi/work/docker-arm64/secrets/client.keystore.p12',
+            'ssl.keystore.password': '111111',
+            'ssl.ca.location': '/Users/prathi/work/docker-arm64/secrets/ca-root.crt',
+            'debug': 'security'
+    }
 
     # Check to see if -T option exists
     for opt in optlist:
