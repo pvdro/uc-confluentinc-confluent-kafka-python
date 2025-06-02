@@ -92,7 +92,7 @@ def test_protobuf_reference_registration(kafka_cluster, pb2, expected_refs):
     producer.produce(topic, key=pb2(), partition=0)
     producer.flush()
 
-    registered_refs = sr.get_schema(serializer._schema_id.id).references
+    registered_refs = (sr.get_schema(serializer._schema_id.id)).references
 
     assert expected_refs.sort() == [ref.name for ref in registered_refs].sort()
 
@@ -138,10 +138,11 @@ def test_protobuf_deserializer_type_mismatch(kafka_cluster):
     def dr(err, msg):
         print("dr msg {} {}".format(msg.key(), msg.value()))
 
-    producer.produce(topic, key=pb2_1(test_string='abc',
-                                      test_bool=True,
-                                      test_bytes=b'def'),
-                     partition=0)
+    producer.produce(
+        topic,
+        key=pb2_1(test_string='abc', test_bool=True, test_bytes=b'def'),
+        partition=0
+    )
     producer.flush()
 
     with pytest.raises(ConsumeError) as e:
